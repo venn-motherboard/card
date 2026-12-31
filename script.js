@@ -7,7 +7,6 @@ const saved = new URLSearchParams(location.hash.slice(1));
 toIn.value = saved.get("to") ?? TO;
 msgIn.value = saved.get("msg") ?? MESSAGE;
 fromIn.value = saved.get("from") ?? FROM;
-if(TUNES[saved.get("tune")]) tune.value = saved.get("tune");
 function write(){
   hi.textContent = "Dear " + toIn.value + ",";
   msg.textContent = msgIn.value;
@@ -23,6 +22,7 @@ const TUNES = {
   birthday: { wave:"sine",     speed:.28, notes:[784,880,1047,988,880,784,1047] },
   arcade:   { wave:"square",   speed:.09, notes:[330,392,659,523,587,784] }
 };
+if(TUNES[saved.get("tune")]) tune.value = saved.get("tune");
 let bits = [], audio, raf, myFile, playing;
 file.onchange = async ()=>{
   try{
@@ -116,29 +116,5 @@ copy.onclick = async ()=>{
   }catch(e){
     link.hidden = false; link.select();
     copy.textContent = "Copy the link in the box";
-  }
-};// Show the words saved in the link
-const shared = new URLSearchParams(location.hash.slice(1));
-if (shared.has("to")) toIn.value = shared.get("to");
-if (shared.has("msg")) msgIn.value = shared.get("msg");
-if (shared.has("from")) fromIn.value = shared.get("from");
-if (TUNES[shared.get("tune")]) tune.value = shared.get("tune");
-write();
-
-// Copy a link that carries your words
-const copyBtn = document.createElement("button");
-copyBtn.textContent = "Copy link with my words";
-sound.append(copyBtn);
-copyBtn.onclick = async () => {
-  const words = new URLSearchParams({
-    to: toIn.value, msg: msgIn.value,
-    from: fromIn.value, tune: tune.value
-  });
-  history.replaceState(null, "", "#" + words);
-  try {
-    await navigator.clipboard.writeText(location.href);
-    copyBtn.textContent = "Link copied";
-  } catch (e) {
-    prompt("Copy this link:", location.href);
   }
 };
