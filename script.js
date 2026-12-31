@@ -3,7 +3,9 @@ const TO = "Friend";
 const MESSAGE = "Happy New Year! May 2027 bring you good health, big wins, and lots of happy moments.";
 const FROM = "From: Alexa";
 
-const saved = new URLSearchParams(location.hash.slice(1));
+let data = location.hash.slice(1);
+if(data && !data.startsWith("to=")){ try{ data = atob(data); }catch(e){ data = ""; } }
+const saved = new URLSearchParams(data);
 toIn.value = saved.get("to") ?? TO;
 msgIn.value = saved.get("msg") ?? MESSAGE;
 fromIn.value = saved.get("from") ?? FROM;
@@ -108,7 +110,7 @@ link.setAttribute("aria-label", "Your card link");
 sound.append(copy, link);
 copy.onclick = async ()=>{
   const words = new URLSearchParams({to:toIn.value, msg:msgIn.value, from:fromIn.value, tune:tune.value});
-  history.replaceState(null, "", "#" + words);
+  history.replaceState(null, "", "#" + btoa(words.toString()).replace(/=+$/, ""));
   link.value = location.href;
   try{
     await navigator.clipboard.writeText(location.href);
