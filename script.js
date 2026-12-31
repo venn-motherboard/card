@@ -117,4 +117,28 @@ copy.onclick = async ()=>{
     link.hidden = false; link.select();
     copy.textContent = "Copy the link in the box";
   }
+};// Show the words saved in the link
+const shared = new URLSearchParams(location.hash.slice(1));
+if (shared.has("to")) toIn.value = shared.get("to");
+if (shared.has("msg")) msgIn.value = shared.get("msg");
+if (shared.has("from")) fromIn.value = shared.get("from");
+if (TUNES[shared.get("tune")]) tune.value = shared.get("tune");
+write();
+
+// Copy a link that carries your words
+const copyBtn = document.createElement("button");
+copyBtn.textContent = "Copy link with my words";
+sound.append(copyBtn);
+copyBtn.onclick = async () => {
+  const words = new URLSearchParams({
+    to: toIn.value, msg: msgIn.value,
+    from: fromIn.value, tune: tune.value
+  });
+  history.replaceState(null, "", "#" + words);
+  try {
+    await navigator.clipboard.writeText(location.href);
+    copyBtn.textContent = "Link copied";
+  } catch (e) {
+    prompt("Copy this link:", location.href);
+  }
 };
