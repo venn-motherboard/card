@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 card</title>
+<meta name="claude:search" content="An interactive New Year greeting card. Tap the cover to open it and get confetti and a chime. A dark blue and gold 2027 card.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+<div class="card" id="card">
+  <div class="page" id="inside" aria-live="polite" inert>
+    <h1 id="hi"></h1><p id="msg"></p><p id="from"></p>
+  </div>
+  <button class="cover" id="cover"><b>♥</b><h1>For my baby</h1><p>Tap to open</p></button>
+</div>
+<button id="close">Close card</button>
+</div>
+<div id="sound">
+  <label>To <input id="toIn" maxlength="30"></label>
+  <label>Message <textarea id="msgIn" rows="3" maxlength="160"></textarea></label>
+  <label>Signature <input id="fromIn" maxlength="40"></label>
+  <label>Sound <select id="tune"><option value="chime">Chime</option><option value="birthday">Music box</option><option value="arcade">Arcade</option><option value="file">My own file</option></select></label>
+  <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+  <label>Your audio <input id="file" type="file" accept="audio/*"></label>
+</div>
+<canvas id="c"></canvas>
+<script src="script.js"></script>
+</body>
+</html>
